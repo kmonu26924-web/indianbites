@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1C1C1C">
+  <title>Indian Bites</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font -->
+  <link href="https://fonts.google.com/specimen/Inter" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+  <h2 class="logo">INDIAN BITES</h2>
+  <div class="nav-links" id="navMenu">
+    <a href="#">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#about">About</a>
+    <button class="btn" onclick="openOrderModal()">Order Now</button>
+  </div>
+  <div class="nav-right">
+    <div class="cart-icon" onclick="viewCart()">
+      <i class="fas fa-shopping-cart"></i>
+      <span class="cart-count" id="cartCount">0</span>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div>
+    <h2>Crafted with Indian Soul</h2>
+    <p>Premium taste with a modern touch.</p>
+    <br>
+    <button class="btn" onclick="scrollToMenu()">Explore Menu</button>
+  </div>
+  <img src="https://images.unsplash.com/photo-1728910156510-77488f19b152?q=80&w=580&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D">
+</section>
+
+<!-- MENU -->
+<section id="menu" class="menu">
+  <h2>Our Menu</h2>
+
+  <div class="filters">
+    <button class="active" onclick="filterMenu('all')">All</button>
+    <button onclick="filterMenu('burger')">Burgers</button>
+    <button onclick="filterMenu('pizza')">Pizza</button>
+    <button onclick="filterMenu('snacks')">Snacks</button>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="card burger">
+      <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd">
+      <div class="card-content">
+        Paneer Tikka Burger <br>
+        <span class="price">₹189</span>
+        <button class="add-btn" onclick="addToCart('Paneer Tikka Burger', 189)">+</button>
+      </div>
+    </div>
+
+    <div class="card pizza">
+      <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2018/05/paneer-pizza-recipe-1.jpg">
+      <div class="card-content">
+        Desi Paneer Pizza <br>
+        <span class="price">₹249</span>
+        <button class="add-btn" onclick="addToCart('Desi Paneer Pizza', 249)">+</button>
+      </div>
+    </div>
+
+    <div class="card snacks">
+      <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+      <div class="card-content">
+        Masala Fries <br>
+        <span class="price">₹99</span>
+        <button class="add-btn" onclick="addToCart('Masala Fries', 99)">+</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+  <p>Made with Indian spices, served with elegance.</p>
+</section>
+
+<!-- CART MODAL -->
+<div id="cartModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeCartModal()">&times;</span>
+    <h3> Your Cart</h3>
+    <div id="cartItems" class="cart-items-list"></div>
+    <div id="cartTotal" class="cart-total"></div>
+    <div class="cart-modal-buttons">
+      <button class="modal-btn-back" onclick="closeCartModal()">Continue Shopping</button>
+      <button class="modal-btn" onclick="checkoutFromCart()" id="checkoutBtn" disabled>Checkout</button>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER MODAL -->
+<div id="orderModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeOrderModal()">&times;</span>
+    
+    <div id="menuSelection" class="modal-section">
+      <h3>Select Your Items</h3>
+      <div class="modal-menu-grid">
+        <div class="modal-card" onclick="selectItem(this, 'Paneer Tikka Burger', 189)">
+          <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" alt="Paneer Tikka Burger">
+          <p>Paneer Tikka Burger</p>
+          <span class="modal-price">₹189</span>
+        </div>
+        <div class="modal-card" onclick="selectItem(this, 'Desi Paneer Pizza', 249)">
+          <img src="https://www.vegrecipesofindia.com/wp-content/uploads/2018/05/paneer-pizza-recipe-1.jpg" alt="Desi Paneer Pizza">
+          <p>Desi Paneer Pizza</p>
+          <span class="modal-price">₹249</span>
+        </div>
+        <div class="modal-card" onclick="selectItem(this, 'Masala Fries', 99)">
+          <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Masala Fries">
+          <p>Masala Fries</p>
+          <span class="modal-price">₹99</span>
+        </div>
+      </div>
+      <button class="modal-btn" onclick="goToUserDetails()" id="nextBtn" disabled>Next</button>
+    </div>
+    
+    <div id="userDetails" class="modal-section" style="display:none;">
+      <h3>Your Order</h3>
+      <div id="selectedItems" class="selected-items-list"></div>
+      <div id="totalPrice" class="total-price"></div>
+      
+      <div class="form-group">
+        <label>Your Name:</label>
+        <input type="text" id="userName" placeholder="Enter your name" required>
+      </div>
+      
+      <div class="form-group">
+        <label>Mobile Number:</label>
+        <input type="tel" id="userMobile" placeholder="Enter 10-digit mobile number" maxlength="10" required>
+      </div>
+      
+      <div class="modal-buttons">
+        <button class="modal-btn-back" onclick="goBackToMenu()">Back</button>
+        <button class="modal-btn" onclick="placeOrder()">Place Order</button>
+      </div>
+    </div>
+    
+    <div id="orderSuccess" class="modal-section" style="display:none;">
+      <div class="success-icon">✓</div>
+      <h3>Order Placed Successfully!</h3>
+      <p id="orderId" class="order-id"></p>
+      <p class="order-details">Your order will be delivered soon</p>
+      <button class="modal-btn" onclick="closeOrderModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Indian Bites</h4>
+      <p>Crafted with Indian Soul</p>
+      <p>Premium taste with a modern touch.</p>
+    </div>
+    <div class="footer-section">
+      <h4>Contact Us</h4>
+      <p><i class="fas fa-phone"></i> +91 8969479489</p>
+      <p><i class="fas fa-envelope"></i> support@indianbites.com</p>
+      <p><i class="fas fa-map-marker-alt"></i> Saket Nagar, Bhilai, CG, 490023</p>
+    </div>
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 Indian Bites. All rights reserved.</p>
+  </div>
+</div>
+
+<!-- JS -->
+<script src="script.js"></script>
+
+</body>
+</html>
